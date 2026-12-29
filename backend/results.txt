@@ -1,0 +1,56 @@
+
+MESSAGE: I need a restaurant website to manage payment, dishes and orders
+Engine: fallback-rules GEMINI_API_KEY is not set on the server
+Confirmed: Menu & Dish Listing; Order Management; Payment Handling
+Unclear: Payment method unclear (online vs. record only)
+Missing: Target Launch Date / Deadline; Dish Photos, Logo & Text Content; Mobile-Friendly Layout; Location Map, Contact & Opening Hours; Order Type (Dine-in / Pickup / Delivery)
+Optional: Table QR Code Ordering; WhatsApp Order Alerts & Support; Customer Loyalty & Coupon Codes; Daily Sales & Top Dishes Report
+Questions: How should payments work on the website? | When would you ideally like the website to go live? | Do you already have your logo, dish photos, and final menu prices ready to share? | Should we focus on making the menu super fast and easy on phones first? | Should we show your Google Map location, opening hours, and a quick call button?
+
+MESSAGE: I need a urgent website for my restaurant
+Engine: fallback-rules GEMINI_API_KEY is not set on the server
+Confirmed: Restaurant & Cafe Website
+Unclear: Project basics not described yet; Unclear wording: “urgent”
+Missing: Staff Admin Panel to Edit Menu & Prices; Dish Photos, Logo & Text Content; Mobile-Friendly Layout; Location Map, Contact & Opening Hours; Order Type (Dine-in / Pickup / Delivery)
+Optional: Table QR Code Ordering; WhatsApp Order Alerts & Support; Customer Loyalty & Coupon Codes; Daily Sales & Top Dishes Report
+Questions: You said it is urgent. By when do you need the website? | What is the main thing the website should do for you? | Who will mainly visit it? | Do you have a website or social page now? Paste the link, or write “none”. | Do you have your logo, photos and text ready?
+
+MESSAGE: website for my salon, booking also
+Engine: fallback-rules GEMINI_API_KEY is not set on the server
+Confirmed: Appointment Booking
+Unclear: Project basics not described yet
+Missing: Target Launch Date / Deadline; Main Visitor Flow; Mobile-Friendly Layout; Logo, Photos & Text Content
+Optional: WhatsApp Booking Reminders
+Questions: Who will mainly visit it? | Do you have a website or social page now? Paste the link, or write “none”. | Do you have your logo, photos and text ready? | By what date do you need it live? | What budget range are you comfortable with?
+
+MESSAGE: online shop for clothes
+Engine: fallback-rules GEMINI_API_KEY is not set on the server
+Confirmed: Online Shop
+Unclear: Project basics not described yet
+Missing: Target Launch Date / Deadline; Return, Refund & Shipping Policy Pages; GST Billing / Auto Invoice PDF; Admin Panel to Manage Stock & Orders
+Optional: Abandoned Cart WhatsApp Reminder; Coupon Codes & Festive Sale Banners; Live Courier Tracking Link (Shiprocket); Wishlist & Recently Viewed
+Questions: Who will mainly visit it? | Do you have a website or social page now? Paste the link, or write “none”. | Do you have your logo, photos and text ready? | By what date do you need it live? | What budget range are you comfortable with?
+
+MESSAGE: Gym website with online fee payment by UPI
+Engine: fallback-rules GEMINI_API_KEY is not set on the server
+Confirmed: Gym, Fitness & Yoga Website; Payment: online fee payment
+Unclear: 
+Missing: Target Launch Date / Deadline; Main Visitor Flow; Mobile-Friendly Layout; Logo, Photos & Text Content
+Optional: 
+Questions: When would you ideally like the website to go live? | How do members join? | Should the website work well on phones? | Do you have your logo, photos and text ready?
+
+MESSAGE: I don't need online booking for my salon, just show prices
+Engine: fallback-rules GEMINI_API_KEY is not set on the server
+Confirmed: 
+Unclear: Project basics not described yet
+Missing: Target Launch Date / Deadline; Main Visitor Flow; Mobile-Friendly Layout; Logo, Photos & Text Content
+Optional: 
+Questions: What is the main thing the website should do for you? | Who will mainly visit it? | Do you have a website or social page now? Paste the link, or write “none”. | Do you have your logo, photos and text ready? | By what date do you need it live?
+
+MESSAGE: Bhai, salon ka website chahiye, booking bhi ho
+Engine: fallback-rules GEMINI_API_KEY is not set on the server
+Confirmed: Appointment Booking
+Unclear: Project basics not described yet
+Missing: Target Launch Date / Deadline; Main Visitor Flow; Mobile-Friendly Layout; Logo, Photos & Text Content
+Optional: WhatsApp Booking Reminders
+Questions: Who will mainly visit it? | Do you have a website or social page now? Paste the link, or write “none”. | Do you have your logo, photos and text ready? | By what date do you need it live? | What budget range are you comfortable with?
