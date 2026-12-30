@@ -1120,7 +1120,7 @@ def _confirm_payment_mode(result: dict, raw_text: str) -> bool:
 # Urgent wording with no stated timeframe: always ask for it first.
 _URGENT_RE = re.compile(r"\b(urgent|urgently|asap|quickly|quick|soon|immediately|fast)\b", re.I)
 _TIMEFRAME_RE = re.compile(r"\b(\d+\s*(day|week|month)s?|today|tomorrow|by \d|january|february|march|april|june|july|august|september|october|november|december)\b", re.I)
-_DEADLINE_WORDS = re.compile(r"when do you|by what date|launch date|deadline|how soon|go live|website live|need it live", re.I)
+_DEADLINE_WORDS = re.compile(r"when do you|by what (?:\w+ )?date|target date|launch(?:ed)? date|website launched|deadline|how soon|go live|website live|need it live", re.I)
 
 
 def ask_deadline_first(result: dict, raw_text: str) -> None:
