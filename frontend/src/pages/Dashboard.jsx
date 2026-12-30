@@ -851,15 +851,17 @@ export default function Dashboard({ user, aiMode, onLogout }) {
               {activeTab === "scope" && (
                 <>
                 {/* Stays on screen: jump to any part of the brief */}
-                <nav aria-label="Brief sections" className="sticky top-14 lg:top-0 z-10 flex gap-2 overflow-x-auto bg-[#F6F7FA]/95 backdrop-blur py-3">
+                <nav aria-label="Brief sections" className="sticky top-14 lg:top-0 z-10 bg-[#F6F7FA]/95 backdrop-blur py-3">
+                  <div className="flex gap-1 overflow-x-auto rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
                   {[["message", "Message"], ["confirmed", "Confirmed"], ["unclear", "Unclear"], ["missing", "Missing"], ["optional", "Optional"], ["price", "Price"]].map(([id, label]) => (
-                    <button key={id} type="button" className="btn-secondary text-sm py-1.5 px-3 shrink-0"
+                    <button key={id} type="button" className="flex-1 shrink-0 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-navy-900 active:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tealbrand-600"
                       onClick={() => document.getElementById(`part-${id}`)?.scrollIntoView({
                         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
                       })}>
                       {label}
                     </button>
                   ))}
+                  </div>
                 </nav>
 
                 <div className="grid lg:grid-cols-12 gap-5 items-start">
