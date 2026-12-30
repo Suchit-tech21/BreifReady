@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { api, getStoredToken, setStoredToken } from "./lib/api";
 import AuthView from "./components/AuthView";
-import Team from "./pages/Team";
 import ClientFormView from "./components/ClientFormView";
 import Dashboard from "./pages/Dashboard";
 
@@ -64,7 +63,7 @@ export default function App() {
     );
   }
 
-  if (location.hash === "#team" || user.role === "Team") return <Team user={user} />;
+
 
   return (
     <Dashboard

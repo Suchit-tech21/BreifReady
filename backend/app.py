@@ -56,7 +56,6 @@ from feature_help import (
     keep_freelancer_links,
     safe_https_url,
 )
-from team import bp as team_bp
 from revisions import RevisionPolicy, classify, lock_policy, bp as revisions_bp
 from payments import PaymentPlan, approval_lock, is_locked, bp as payments_bp
 from deadlines import Deadline, bp as deadlines_bp
@@ -95,7 +94,6 @@ def create_app(test_config: dict | None = None) -> Flask:
     )
     db.init_app(app)
     JWTManager(app)
-    app.register_blueprint(team_bp)
     app.register_blueprint(deadlines_bp)
     app.register_blueprint(payments_bp)
     app.register_blueprint(revisions_bp)
