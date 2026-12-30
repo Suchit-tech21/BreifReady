@@ -129,7 +129,7 @@ export default function ClientFormView({ shareToken }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F7FA] pb-28">
+    <div className="client-form min-h-screen bg-[#F6F7FA] pb-40">
       {/* Top Client Header */}
       <header className="bg-navy-900 text-white">
         <div className="max-w-3xl mx-auto px-5 py-7 space-y-2">
