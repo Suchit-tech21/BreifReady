@@ -30,7 +30,7 @@ export default function ImageUpload({ files, onChange }) {
   return (
     <div className="space-y-2">
       <label className="block text-xs font-semibold text-navy-900">
-        Your logo or a design you like (optional)
+        Upload your brand logo or design references (optional)
         <input type="file" multiple accept={TYPES.join(",")} onChange={handlePick} className="mt-1 block text-xs" />
       </label>
       {error && <p className="text-xs text-coralbrand-700">{error}</p>}

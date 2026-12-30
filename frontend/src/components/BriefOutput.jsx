@@ -1,8 +1,7 @@
 import React, { useState } from "react";
-import { downloadForm } from "../lib/offlineForm";
 import { buildBriefText, buildQuestionsText } from "../lib/briefText";
 
-export default function BriefOutput({ brief }) {
+export default function BriefOutput({ brief, onSend }) {
   const [status, setStatus] = useState("");
   const text = buildBriefText(brief);
   const questions = buildQuestionsText(brief);
@@ -32,8 +31,8 @@ export default function BriefOutput({ brief }) {
         >
           Copy questions for client
         </button>
-        <button type="button" className="btn-secondary" onClick={() => downloadForm(brief)}>
-          Download client form
+        <button type="button" className="btn-secondary" onClick={onSend}>
+          Send form to client
         </button>
         <span className="text-xs text-slate-500">{status}</span>
       </div>

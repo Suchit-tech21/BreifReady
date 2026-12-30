@@ -914,7 +914,7 @@ export default function Dashboard({ user, aiMode, onLogout }) {
                       }
                       onChange={(optional) => patchLocalBrief({ optional })}
                     />
-                    <BriefOutput brief={activeBrief} />
+                    <BriefOutput brief={activeBrief} onSend={() => { if (dirty) handleSaveBrief(); setShowShare(true); }} />
                   </div>
 
                   <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-6">

@@ -281,7 +281,7 @@ export default function ClientFormView({ shareToken }) {
           {(brief.questions || []).length > 0 && (
             <section className="surface-card p-5 space-y-4">
               <h2 className="font-display text-lg font-bold text-navy-900">
-                3. Quick Questions (Easy Choices)
+                3. Project Requirements
               </h2>
               {brief.questions.map((q, idx) => (
                 <div
@@ -464,21 +464,21 @@ export default function ClientFormView({ shareToken }) {
           {/* 6. Name, Comments & Sign-Off */}
           <section className="surface-card p-5 space-y-4">
             <h2 className="font-display text-lg font-bold text-navy-900">
-              6. Your Name &amp; Any Extra Notes
+              6. Your Details, Suggestions &amp; Brand Assets
             </h2>
             <input
               type="text"
               required
               value={clientName}
               onChange={(e) => setClientName(e.target.value)}
-              placeholder="Your name (or business name)"
+              placeholder="Your name or business name"
               className="input-clean"
             />
             <textarea
               rows={3}
               value={comments}
               onChange={(e) => setComments(e.target.value)}
-              placeholder="Anything else you'd like to share in your own words..."
+              placeholder="Share any suggestions, preferences or additional requirements"
               className="input-clean"
             />
             <ImageUpload files={files} onChange={setFiles} />
