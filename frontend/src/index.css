@@ -75,3 +75,33 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+/* Client form: larger text, clear choices and big tap targets */
+.client-form { font-size: 16px; line-height: 1.55; }
+.client-form .text-\[10px\], .client-form .text-\[11px\] { font-size: 13px; }
+.client-form .text-xs { font-size: 14.5px; line-height: 1.55; }
+.client-form .text-sm { font-size: 16px; line-height: 1.5; }
+.client-form h2.text-lg { font-size: 1.3rem; line-height: 1.35; }
+.client-form .text-slate-500, .client-form .text-slate-600 { color: #475569; }
+.client-form .surface-card { padding: 1.5rem; }
+.client-form .input-clean { font-size: 16px; padding: 0.8rem 1rem; border-color: #94a3b8; }
+.client-form input[type="checkbox"], .client-form input[type="radio"] {
+  width: 22px; height: 22px; flex-shrink: 0; cursor: pointer; accent-color: #0f766e;
+}
+.client-form label:has(> input[type="radio"]), .client-form label:has(> input[type="checkbox"]) {
+  min-height: 52px; align-items: center; gap: 0.75rem; border-width: 2px; border-style: solid;
+  border-radius: 12px; padding: 0.6rem 0.9rem;
+}
+.client-form label:has(> input[type="radio"]) { font-size: 16px; padding: 0.75rem 1rem; border-color: #cbd5e1; }
+.client-form label:has(> input:checked) { border-color: #0f766e; background: #f0fdfa; }
+.client-form button[type="button"].border { min-height: 44px; min-width: 76px; font-size: 14.5px; }
+.client-form input[type="file"] { font-size: 15px; margin-top: 0.5rem; }
+.client-form input[type="file"]::file-selector-button {
+  margin-right: 0.75rem; padding: 0.65rem 1rem; border: 2px solid #0f766e; border-radius: 10px;
+  background: #fff; color: #0f766e; font-weight: 600; cursor: pointer;
+}
+.client-form #btn-client-submit { font-size: 16px; min-height: 52px; }
+@media (max-width: 640px) {
+  .client-form .surface-card { padding: 1.1rem; }
+  .client-form #btn-client-submit { width: 100%; }
+}
