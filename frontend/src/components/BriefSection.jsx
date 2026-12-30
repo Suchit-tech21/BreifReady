@@ -14,6 +14,7 @@ import FeatureOptions from "./FeatureOptions";
 
 const TONE_META = {
   confirmed: {
+    band: "bg-tealbrand-50 border-tealbrand-600",
     icon: CheckCircle2,
     heading: "Confirmed Requirements",
     subtitle: "Verified directly from the client's exact words",
@@ -24,6 +25,7 @@ const TONE_META = {
     defaultHasExtra: false,
   },
   unclear: {
+    band: "bg-amberbrand-50 border-amberbrand-600",
     icon: HelpCircle,
     heading: "Unclear Wording",
     subtitle: "Vague words that need a quick plain-language check",
@@ -34,6 +36,7 @@ const TONE_META = {
     defaultHasExtra: false,
   },
   missing: {
+    band: "bg-coralbrand-50 border-coralbrand-600",
     icon: AlertTriangle,
     heading: "Missing Important Features",
     subtitle: "Essential items not mentioned yet (60–90% importance)",
@@ -44,6 +47,7 @@ const TONE_META = {
     defaultHasExtra: false,
   },
   optional: {
+    band: "bg-indigobrand-50 border-indigobrand-600",
     icon: Sparkles,
     heading: "Advanced / Optional Features",
     subtitle: "Value-add upgrades with editable extra amount",
@@ -139,17 +143,17 @@ export default function BriefSection({
   return (
     <section className="surface-card p-5 space-y-4">
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className={`-mx-5 -mt-5 px-5 py-4 rounded-t-2xl border-b-2 flex flex-wrap items-center justify-between gap-3 ${meta.band}`}>
         <div className="flex items-start gap-2.5">
-          <div className={`w-8 h-8 rounded-xl ${meta.pillBg} flex items-center justify-center shrink-0 mt-0.5`}>
+          <div className={`w-9 h-9 rounded-xl bg-white ${meta.accentText} flex items-center justify-center shrink-0 mt-0.5`}>
             <Icon className="w-4 h-4" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-base font-bold text-navy-900">{meta.heading}</h3>
-              <span className={`badge-pill ${meta.pillBg}`}>{items.length}</span>
+              <h3 className={`text-xl font-extrabold ${meta.accentText}`}>{meta.heading}</h3>
+              <span className="badge-pill bg-white text-navy-900 text-sm">{items.length}</span>
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">{meta.subtitle}</p>
+            <p className="text-xs text-slate-700 mt-0.5">{meta.subtitle}</p>
           </div>
         </div>
 
