@@ -630,6 +630,9 @@ def create_app(test_config: dict | None = None) -> Flask:
         if is_locked(brief):
             return jsonify({"error": "This brief is already approved. Ask your developer to make changes."}), 409
 
+        if brief.client_response and not brief.client_response.get("reopened"):
+            return jsonify({"error": "You have already sent your choices. Ask your developer to reopen the form."}), 409
+
         data = request.get_json(silent=True) or {}
         client_name = (data.get("client_name") or brief.client_name or "Client").strip()[:120]
         answers = data.get("answers") or {}
@@ -666,6 +669,18 @@ def create_app(test_config: dict | None = None) -> Flask:
         db.session.commit()
 
         return jsonify({"brief": brief.to_client_dict(), "message": "Thank you! Your choices have been saved."})
+
+    @app.post("/api/briefs/<int:brief_id>/reopen")
+    @jwt_required()
+    def reopen_client_form(brief_id: int):
+        brief = _get_owned_brief(brief_id)
+        if not brief or not brief.client_response:
+            return jsonify({"error": "There is no client reply to reopen."}), 404
+        if is_locked(brief):
+            return jsonify({"error": "This brief is approved and its price is locked, so it cannot be reopened."}), 409
+        brief.client_response = {**brief.client_response, "reopened": True}
+        db.session.commit()
+        return jsonify({"brief": brief.to_dict()})
 
     return app
 

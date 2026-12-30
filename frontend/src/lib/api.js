@@ -65,6 +65,8 @@ export const api = {
   deleteChange: (briefId, crId) =>
     request(`/briefs/${briefId}/changes/${crId}`, { method: "DELETE" }),
 
+  reopenClientForm: (briefId) => request(`/briefs/${briefId}/reopen`, { method: "POST" }),
+
   // References
   listReferences: () => request("/references", { auth: false }),
 

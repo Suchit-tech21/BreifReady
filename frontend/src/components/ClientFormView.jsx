@@ -12,7 +12,6 @@ import {
   AlertTriangle,
   Loader2,
   Send,
-  ThumbsUp,
 } from "lucide-react";
 import { api, formatINR } from "../lib/api";
 
@@ -21,7 +20,6 @@ export default function ClientFormView({ shareToken }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
   const [rushPercent, setRushPercent] = useState(0);
 
   const [clientName, setClientName] = useState("");
@@ -119,13 +117,42 @@ export default function ClientFormView({ shareToken }) {
         approved_scope: approvedScope,
       });
       setBrief(res.brief);
-      setSubmitted(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       setError(err.message);
     } finally {
       setSubmitting(false);
     }
+  }
+
+  // Once sent, show only the confirmation (plus payment and revision info)
+  if (brief.client_response && !brief.client_response.reopened) {
+    return (
+      <div className="client-form min-h-screen bg-[#F6F7FA] px-5 py-10">
+        <main className="max-w-xl mx-auto space-y-5">
+          <div className="surface-card p-8 text-center space-y-3 animate-soft-fade">
+            <CheckCircle2 className="w-12 h-12 mx-auto text-tealbrand-600" />
+            <h1 className="font-display text-2xl font-bold text-navy-900">Your choices were sent</h1>
+            <p className="text-sm text-slate-600">
+              Thank you. {brief.freelancer_name} can now see your answers for{" "}
+              <strong>{brief.title}</strong>.
+            </p>
+            <p className="text-sm text-slate-600">
+              Estimated total: <strong>{formatINR(liveTotal)}</strong>
+            </p>
+            <p className="text-xs text-slate-500">
+              Need to change something? Ask {brief.freelancer_name}.
+            </p>
+          </div>
+          <ClientRevisions shareToken={shareToken} />
+          <ClientPayment
+            shareToken={shareToken}
+            optionalTotal={selectedOptionalTotal}
+            onRush={setRushPercent}
+          />
+        </main>
+      </div>
+    );
   }
 
   return (
@@ -160,22 +187,6 @@ export default function ClientFormView({ shareToken }) {
       </header>
 
       <main className="max-w-3xl mx-auto px-5 -mt-4 space-y-5">
-        {submitted && (
-          <div className="rounded-2xl bg-tealbrand-600 text-white p-5 shadow-card flex items-start gap-3 animate-soft-fade">
-            <ThumbsUp className="w-6 h-6 shrink-0 mt-0.5" />
-            <div className="space-y-1">
-              <h2 className="font-display font-bold text-lg">
-                Thank you! Your choices are saved.
-              </h2>
-              <p className="text-sm text-tealbrand-50">
-                {brief.freelancer_name} can now see your answers immediately. Updated Readiness
-                Score: <strong>{brief.readiness_score}%</strong> • Estimated Total:{" "}
-                <strong>{formatINR(liveTotal)}</strong>.
-              </p>
-            </div>
-          </div>
-        )}
-
         {showGlossary && (brief.glossary || []).length > 0 && (
           <div className="surface-card p-5 space-y-3 border-tealbrand-100 animate-soft-fade">
             <h2 className="text-sm font-bold text-navy-900">
@@ -501,7 +512,6 @@ export default function ClientFormView({ shareToken }) {
           <ClientPayment
             shareToken={shareToken}
             optionalTotal={selectedOptionalTotal}
-            refresh={submitted}
             onRush={setRushPercent}
           />
 

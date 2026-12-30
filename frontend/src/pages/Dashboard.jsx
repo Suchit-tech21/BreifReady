@@ -919,7 +919,6 @@ export default function Dashboard({ user, aiMode, onLogout }) {
 
                   <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-6">
                     <PaymentPanel briefId={activeBrief.id} refresh={activeBrief.updated_at} />
-                    <InvoicePanel key={activeBrief.id} brief={activeBrief} />
                     <PricingSummary
                       brief={activeBrief}
                       onBaseAmountChange={(base_amount) =>
@@ -999,6 +998,24 @@ export default function Dashboard({ user, aiMode, onLogout }) {
                             )}
                           </p>
                         </div>
+                        <button
+                          type="button"
+                          className="btn-secondary text-xs"
+                          disabled={activeBrief.client_response.reopened}
+                          onClick={async () => {
+                            try {
+                              const res = await api.reopenClientForm(activeBrief.id);
+                              replaceBriefInList(res.brief);
+                              notify("Client can edit and send once more.");
+                            } catch (err) {
+                              setError(err.message);
+                            }
+                          }}
+                        >
+                          {activeBrief.client_response.reopened
+                            ? "Reopened for client"
+                            : "Allow client to edit again"}
+                        </button>
                         <span
                           className={`badge-pill ${
                             activeBrief.client_response.approved_scope
@@ -1078,6 +1095,15 @@ export default function Dashboard({ user, aiMode, onLogout }) {
                           <div className="font-bold text-navy-900">Client Comments</div>
                           <p className="text-slate-700">{activeBrief.client_response.comments}</p>
                         </div>
+                      )}
+
+                      {/* Invoice: only after the client approves */}
+                      {activeBrief.client_response.approved_scope && !activeBrief.client_response.reopened ? (
+                        <InvoicePanel key={activeBrief.id} brief={activeBrief} />
+                      ) : (
+                        <p className="text-xs text-slate-500">
+                          Invoice is available after the client approves.
+                        </p>
                       )}
                     </div>
                   )}
