@@ -399,14 +399,14 @@ export default function Dashboard({ user, aiMode, onLogout }) {
                       setMode("view");
                     }
                   }}
-                  className={`group rounded-xl p-3 cursor-pointer transition border ${
+                  className={`group mb-2 rounded-xl p-3 cursor-pointer transition border-2 shadow-sm ${
                     selected
-                      ? "bg-navy-50 border-navy-100"
-                      : "bg-transparent border-transparent hover:bg-slate-50"
+                      ? "bg-tealbrand-50 border-tealbrand-600"
+                      : "bg-white border-slate-200 hover:border-slate-400"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <div className="font-semibold text-xs text-navy-900 line-clamp-1">
+                    <div className="font-bold text-sm text-navy-900 line-clamp-2">
                       {b.title}
                     </div>
                     <button
