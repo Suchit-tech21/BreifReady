@@ -46,8 +46,8 @@ export default function Dashboard({ user, aiMode, onLogout }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   // New Analysis form
-  const [rawText, setRawText] = useState(SAMPLE_REQUESTS[0].text);
-  const [clientName, setClientName] = useState(SAMPLE_REQUESTS[0].clientName);
+  const [rawText, setRawText] = useState("");
+  const [clientName, setClientName] = useState("");
   const [domain, setDomain] = useState("auto");
   const [analyzing, setAnalyzing] = useState(false);
 
