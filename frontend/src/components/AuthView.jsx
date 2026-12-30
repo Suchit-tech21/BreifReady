@@ -18,13 +18,7 @@ export default function AuthView({ onAuthenticated, aiMode }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState("Freelancer");
-  const [team, setTeam] = useState(location.hash === "#team");
   const [error, setError] = useState("");
-
-  function pick(isTeam) {
-    setTeam(isTeam);
-    history.replaceState(null, "", isTeam ? "#team" : location.pathname);
-  }
   const [loading, setLoading] = useState(false);
   const [demoLoading, setDemoLoading] = useState(false);
 
@@ -200,15 +194,6 @@ export default function AuthView({ onAuthenticated, aiMode }) {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2" role="group" aria-label="Login type">
-              {[false, true].map((t) => (
-                <button key={String(t)} type="button" aria-pressed={team === t} onClick={() => pick(t)}
-                  className={`py-2 text-sm font-semibold rounded-lg border ${team === t ? "bg-navy-900 text-white border-navy-900" : "text-slate-600 border-slate-200"}`}>
-                  {t ? "Team login" : "Freelancer login"}
-                </button>
-              ))}
-            </div>
-
             {/* Mode Tabs */}
             <div className="grid grid-cols-2 bg-slate-100 p-1 rounded-xl">
               <button
@@ -265,7 +250,6 @@ export default function AuthView({ onAuthenticated, aiMode }) {
                       className="input-clean"
                     >
                       <option value="Freelancer">Freelancer</option>
-                      <option value="Small Team">Small Team (2–10 people)</option>
                       <option value="Agency Lead">Agency Lead</option>
                     </select>
                   </div>

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ExternalLink, Loader2, PlayCircle } from "lucide-react";
+import { ExternalLink, Loader2, PlayCircle, X } from "lucide-react";
 import { formatINR } from "../lib/api";
 
 // Shared by the client form and the freelancer's dashboard.
@@ -30,43 +30,60 @@ export function useAbout(load, wording) {
   return { open, toggle, busy, data: saved?.wording === wording ? saved.data : null };
 }
 
+function CloseButton({ onClick, label }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      title="Close"
+      className="shrink-0 rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-navy-900 transition"
+    >
+      <X className="w-4 h-4" />
+    </button>
+  );
+}
+
 export function AboutDetails({ about, fallback, price, showSource }) {
   const explanation = about.data?.what ? about.data : fallback;
   return (
-    <dl className="space-y-1.5 text-xs text-slate-600">
-      {about.busy ? (
-        <div className="flex items-center gap-1.5 text-slate-500">
-          <Loader2 className="w-3.5 h-3.5 animate-spin" />
-          Asking Gemini...
-        </div>
-      ) : (
-        <>
-          <div>
-            <dt className="inline font-semibold text-navy-900">What it does: </dt>
-            <dd className="inline">{explanation?.what}</dd>
+    <div className="flex items-start gap-2">
+      <dl className="flex-1 space-y-1.5 text-xs text-slate-600">
+        {about.busy ? (
+          <div className="flex items-center gap-1.5 text-slate-500">
+            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            Asking Gemini...
           </div>
-          {explanation?.help && (
+        ) : (
+          <>
             <div>
-              <dt className="inline font-semibold text-navy-900">How it can help: </dt>
-              <dd className="inline">{explanation.help}</dd>
+              <dt className="inline font-semibold text-navy-900">What it does: </dt>
+              <dd className="inline">{explanation?.what}</dd>
             </div>
-          )}
-        </>
-      )}
-      <div>
-        <dt className="inline font-semibold text-navy-900">Price: </dt>
-        <dd className="inline">
-          {Number(price) > 0 ? formatINR(price) : "Your developer will confirm this."}
-        </dd>
-      </div>
-      {showSource && !about.busy && about.data && (
-        <div className="text-[11px] text-slate-400">
-          {about.data.source === "gemini"
-            ? "Written by Gemini"
-            : `Standard description. ${about.data.note || ""}`}
+            {explanation?.help && (
+              <div>
+                <dt className="inline font-semibold text-navy-900">How it can help: </dt>
+                <dd className="inline">{explanation.help}</dd>
+              </div>
+            )}
+          </>
+        )}
+        <div>
+          <dt className="inline font-semibold text-navy-900">Price: </dt>
+          <dd className="inline">
+            {Number(price) > 0 ? formatINR(price) : "Your developer will confirm this."}
+          </dd>
         </div>
-      )}
-    </dl>
+        {showSource && !about.busy && about.data && (
+          <div className="text-[11px] text-slate-400">
+            {about.data.source === "gemini"
+              ? "Written by Gemini"
+              : `Standard description. ${about.data.note || ""}`}
+          </div>
+        )}
+      </dl>
+      <CloseButton onClick={about.toggle} label="Close About Feature" />
+    </div>
   );
 }
 
@@ -115,21 +132,27 @@ export function VideoButton({ player }) {
 }
 
 export function VideoPlayer({ player, title, showNote }) {
-  const { video, watching, busy, searched } = player;
+  const { video, watching, busy, searched, toggle } = player;
   if (!watching || busy) return null;
   if (video?.kind === "search" && searched) {
     return (
-      <p className="text-xs text-slate-500">
-        No suitable video could be loaded. {showNote && video.note}{" "}
-        <a href={video.url} target="_blank" rel="noopener noreferrer" className="underline">
-          Search on YouTube
-        </a>
-      </p>
+      <div className="flex items-start gap-2">
+        <p className="flex-1 text-xs text-slate-500">
+          No suitable video could be loaded. {showNote && video.note}{" "}
+          <a href={video.url} target="_blank" rel="noopener noreferrer" className="underline">
+            Search on YouTube
+          </a>
+        </p>
+        <CloseButton onClick={toggle} label="Close video" />
+      </div>
     );
   }
   if (video?.kind !== "youtube") return null;
   return (
     <div className="space-y-1.5">
+      <div className="flex justify-end">
+        <CloseButton onClick={toggle} label="Close video" />
+      </div>
       {video.match === "reference" && (
         <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
           <span className="font-semibold">Reference video:</span> we could not find an exact match for this
