@@ -863,7 +863,7 @@ export default function Dashboard({ user, aiMode, onLogout }) {
                 </nav>
 
                 <div className="grid lg:grid-cols-12 gap-5 items-start">
-                  <div className="lg:col-span-8 space-y-5">
+                  <div className="lg:col-span-8 space-y-5 lg:max-h-[calc(100vh-5rem)] lg:overflow-y-auto lg:pr-2">
                     <div id="part-message" className="scroll-mt-32 lg:scroll-mt-20"><SourceTextPanel
                       rawText={activeBrief.raw_text}
                       maskedItems={activeBrief.masked_items}
@@ -924,7 +924,7 @@ export default function Dashboard({ user, aiMode, onLogout }) {
                     <BriefOutput brief={activeBrief} onSend={() => { if (dirty) handleSaveBrief(); setShowShare(true); }} />
                   </div>
 
-                  <aside id="part-price" className="scroll-mt-32 lg:scroll-mt-20 lg:col-span-4 space-y-5">
+                  <aside id="part-price" className="scroll-mt-32 lg:scroll-mt-20 lg:col-span-4 space-y-5 lg:max-h-[calc(100vh-5rem)] lg:overflow-y-auto lg:pr-2">
                     <PaymentPanel briefId={activeBrief.id} refresh={activeBrief.updated_at} />
                     <PricingSummary
                       brief={activeBrief}
