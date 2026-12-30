@@ -849,36 +849,49 @@ export default function Dashboard({ user, aiMode, onLogout }) {
 
               {/* ---------------- TAB 1: SCOPE & PRICING ---------------- */}
               {activeTab === "scope" && (
+                <>
+                {/* Stays on screen: jump to any part of the brief */}
+                <nav aria-label="Brief sections" className="sticky top-14 lg:top-0 z-10 flex gap-2 overflow-x-auto bg-[#F6F7FA]/95 backdrop-blur py-3">
+                  {[["message", "Message"], ["confirmed", "Confirmed"], ["unclear", "Unclear"], ["missing", "Missing"], ["optional", "Optional"], ["price", "Price"]].map(([id, label]) => (
+                    <button key={id} type="button" className="btn-secondary text-sm py-1.5 px-3 shrink-0"
+                      onClick={() => document.getElementById(`part-${id}`)?.scrollIntoView({
+                        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                      })}>
+                      {label}
+                    </button>
+                  ))}
+                </nav>
+
                 <div className="grid lg:grid-cols-12 gap-5 items-start">
                   <div className="lg:col-span-8 space-y-5">
-                    <SourceTextPanel
+                    <div id="part-message" className="scroll-mt-32 lg:scroll-mt-20"><SourceTextPanel
                       rawText={activeBrief.raw_text}
                       maskedItems={activeBrief.masked_items}
                       activeHighlight={activeHighlight}
                       onClearHighlight={() => setActiveHighlight(null)}
-                    />
+                    /></div>
 
-                    <BriefSection
+                    <div id="part-confirmed" className="scroll-mt-32 lg:scroll-mt-20"><BriefSection
                       kind="confirmed"
                       items={activeBrief.confirmed}
                       onChange={(confirmed) => patchLocalBrief({ confirmed })}
                       onHighlightQuote={(quote, tone) =>
                         setActiveHighlight({ quote, tone })
                       }
-                    />
-                    <BriefSection
+                    /></div>
+                    <div id="part-unclear" className="scroll-mt-32 lg:scroll-mt-20"><BriefSection
                       kind="unclear"
                       items={activeBrief.unclear}
                       onChange={(unclear) => patchLocalBrief({ unclear })}
                       onHighlightQuote={(quote, tone) =>
                         setActiveHighlight({ quote, tone })
                       }
-                    />
-                    <BriefSection
+                    /></div>
+                    <div id="part-missing" className="scroll-mt-32 lg:scroll-mt-20"><BriefSection
                       kind="missing"
                       items={activeBrief.missing}
                       onChange={(missing) => patchLocalBrief({ missing })}
-                    />
+                    /></div>
                     <div className="surface-card p-4 space-y-2">
                       <h3 className="text-sm font-bold text-navy-900">Deliverables Checklist</h3>
                       {getDeliverables(activeBrief).map((item) => (
@@ -891,7 +904,7 @@ export default function Dashboard({ user, aiMode, onLogout }) {
                         </label>
                       ))}
                     </div>
-                    <BriefSection
+                    <div id="part-optional" className="scroll-mt-32 lg:scroll-mt-20"><BriefSection
                       kind="optional"
                       items={activeBrief.optional}
                       featureInfo={activeBrief.feature_info}
@@ -907,11 +920,11 @@ export default function Dashboard({ user, aiMode, onLogout }) {
                         api.ownFeatureVideo(activeBrief.id, { title: item.title, video_url: item.video_url })
                       }
                       onChange={(optional) => patchLocalBrief({ optional })}
-                    />
+                    /></div>
                     <BriefOutput brief={activeBrief} onSend={() => { if (dirty) handleSaveBrief(); setShowShare(true); }} />
                   </div>
 
-                  <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-6">
+                  <aside id="part-price" className="scroll-mt-32 lg:scroll-mt-20 lg:col-span-4 space-y-5">
                     <PaymentPanel briefId={activeBrief.id} refresh={activeBrief.updated_at} />
                     <PricingSummary
                       brief={activeBrief}
@@ -934,6 +947,7 @@ export default function Dashboard({ user, aiMode, onLogout }) {
                     </div>
                   </aside>
                 </div>
+                </>
               )}
 
               {/* ---------------- TAB 2: QUESTIONS & REFERENCE WEBSITES ---------------- */}
