@@ -105,3 +105,11 @@
   .client-form .surface-card { padding: 1.1rem; }
   .client-form #btn-client-submit { width: 100%; }
 }
+
+/* Home page example: brief rows appear one after another */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-row { animation: reveal-row 0.5s ease-out both; }
+}
+@keyframes reveal-row {
+  from { opacity: 0; transform: translateY(8px); }
+}

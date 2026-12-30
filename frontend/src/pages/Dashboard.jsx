@@ -796,29 +796,16 @@ export default function Dashboard({ user, aiMode, onLogout }) {
                 )}
               </div>
 
-              {/* Navigation Tabs */}
-              <div className="flex flex-wrap gap-1.5 bg-white border border-slate-200 rounded-2xl p-1.5 shadow-soft w-fit">
+              {/* Navigation cards */}
+              <nav className="grid grid-cols-2 lg:grid-cols-4 gap-2">
                 {[
-                  { id: "scope", label: "Scope & Pricing", icon: FileText },
-                  {
-                    id: "questions",
-                    label: `Questions & Refs (${(activeBrief.questions || []).length})`,
-                    icon: ClipboardCheck,
-                  },
-                  {
-                    id: "response",
-                    label:
-                      (activeBrief.client_response ? "Client Replies (1)" : "Client Replies") +
-                      (activeBrief.feature_questions?.length
-                        ? ` · ${activeBrief.feature_questions.length} asked`
-                        : ""),
-                    icon: Inbox,
-                  },
-                  {
-                    id: "changes",
-                    label: `Change Guard (${(activeBrief.change_requests || []).length})`,
-                    icon: ShieldAlert,
-                  },
+                  { id: "scope", label: "Scope & price", hint: "Check what you will build", icon: FileText },
+                  { id: "questions", label: "Questions", hint: "Ask the client what is unclear", icon: ClipboardCheck,
+                    count: (activeBrief.questions || []).length, key: true },
+                  { id: "response", label: "Client replies", hint: "See answers and approval", icon: Inbox,
+                    count: (activeBrief.client_response ? 1 : 0) + (activeBrief.feature_questions?.length || 0), key: true },
+                  { id: "changes", label: "Change Guard", hint: "Log and price extra requests", icon: ShieldAlert,
+                    count: (activeBrief.change_requests || []).length, key: true },
                 ].map((tab) => {
                   const Icon = tab.icon;
                   const active = activeTab === tab.id;
@@ -827,19 +814,26 @@ export default function Dashboard({ user, aiMode, onLogout }) {
                       key={tab.id}
                       id={`tab-${tab.id}`}
                       type="button"
+                      aria-current={active ? "page" : undefined}
                       onClick={() => setActiveTab(tab.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                      className={`text-left rounded-xl border px-3 py-2.5 transition ${
                         active
-                          ? "bg-navy-900 text-white shadow-soft"
-                          : "text-slate-600 hover:bg-slate-100 hover:text-navy-900"
+                          ? "bg-navy-900 border-navy-900 text-white"
+                          : tab.key
+                          ? "bg-tealbrand-50 border-tealbrand-600 text-navy-900 hover:bg-white"
+                          : "bg-white border-slate-200 text-navy-900 hover:border-slate-400"
                       }`}
                     >
-                      <Icon className="w-3.5 h-3.5" />
-                      {tab.label}
+                      <span className="flex items-center justify-between">
+                        <Icon className="w-4 h-4" />
+                        {tab.count !== undefined && <span className="text-base font-bold">{tab.count}</span>}
+                      </span>
+                      <span className="block mt-1 text-sm font-semibold">{tab.label}</span>
+                      <span className={`block text-xs ${active ? "text-slate-200" : "text-slate-600"}`}>{tab.hint}</span>
                     </button>
                   );
                 })}
-              </div>
+              </nav>
 
               {/* Prompt-to-Edit Bar (available on Scope & Questions tabs) */}
               {(activeTab === "scope" || activeTab === "questions") && (

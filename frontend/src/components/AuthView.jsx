@@ -85,68 +85,47 @@ export default function AuthView({ onAuthenticated, aiMode }) {
         {/* Left: Value Proposition + Live Mini Preview */}
         <section className="lg:col-span-7 space-y-6">
           <div className="space-y-4">
-            <h1 className="font-display text-4xl sm:text-[46px] leading-[1.12] font-extrabold text-navy-900 tracking-tight">
-              Turn a vague client request into a clear, agreed brief.
+            <h1 className="font-display text-4xl sm:text-5xl leading-tight font-extrabold text-navy-900 tracking-tight">
+              Unclear request in. <span className="text-tealbrand-600">Clear brief out.</span>
             </h1>
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-              Paste a messy message. BriefReady verifies confirmed requirements against the
-              client&apos;s exact words, spots missing features, drafts plain-language questions, and
-              creates a PDF or interactive checkbox form in under 2 minutes.
+            <p className="text-lg text-slate-600 max-w-md">
+              Paste your client&apos;s message and agree on the work before you build.
             </p>
           </div>
 
-          {/* Crisp Visual Preview Card */}
-          <div className="surface-card p-5 max-w-xl space-y-4">
-            <div className="flex items-center justify-between gap-3">
-              <p className="text-xs font-mono text-slate-600 bg-slate-50 border border-slate-200/80 rounded-lg px-3 py-2 flex-1">
-                &ldquo;Build a <span className="bg-amber-100 text-amber-800 px-1 rounded">modern</span>{" "}
-                website for{" "}
-                <span className="bg-emerald-100 text-emerald-800 px-1 rounded">dishes</span>,{" "}
-                <span className="bg-emerald-100 text-emerald-800 px-1 rounded">orders</span> &amp;{" "}
-                <span className="bg-amber-100 text-amber-800 px-1 rounded">payment</span>{" "}
-                <span className="bg-red-100 text-red-800 px-1 rounded">urgently</span>.&rdquo;
-              </p>
+          {/* Example: one message and what BriefReady finds in it */}
+          <div className="surface-card max-w-xl overflow-hidden">
+            <p className="px-5 pt-4 text-xs font-semibold text-slate-500">Client message</p>
+            <p className="w-fit mx-5 mt-2 mb-4 rounded-2xl rounded-bl-sm bg-navy-900 text-white text-sm px-4 py-3">
+              Build a modern website for dishes, orders &amp; payment urgently.
+            </p>
+            <div className="flex items-center justify-between bg-tealbrand-50 px-5 py-2.5">
+              <span className="text-sm font-bold text-tealbrand-700">Your brief</span>
+              <Sparkles className="w-4 h-4 text-tealbrand-600" />
             </div>
-
-            <div className="grid sm:grid-cols-3 gap-2.5 text-xs">
-              <div className="rounded-xl bg-tealbrand-50 px-3 py-2.5 flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-tealbrand-600 shrink-0 mt-0.5" />
-                <div>
-                  <div className="font-semibold text-tealbrand-700">Confirmed</div>
-                  <div className="text-slate-600 mt-0.5">Dishes &amp; orders</div>
-                </div>
-              </div>
-              <div className="rounded-xl bg-amberbrand-50 px-3 py-2.5 flex items-start gap-2">
-                <HelpCircle className="w-4 h-4 text-amberbrand-600 shrink-0 mt-0.5" />
-                <div>
-                  <div className="font-semibold text-amberbrand-700">Unclear</div>
-                  <div className="text-slate-600 mt-0.5">Online or cash pay?</div>
-                </div>
-              </div>
-              <div className="rounded-xl bg-coralbrand-50 px-3 py-2.5 flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-coralbrand-600 shrink-0 mt-0.5" />
-                <div>
-                  <div className="font-semibold text-coralbrand-700">Missing (88%)</div>
-                  <div className="text-slate-600 mt-0.5">Launch date, menu</div>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-slate-600 border-t border-slate-100">
-              <span className="inline-flex items-center gap-1.5">
-                <FileText className="w-3.5 h-3.5 text-navy-700" />
-                Client-ready PDF
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <ListChecks className="w-3.5 h-3.5 text-navy-700" />
-                Zero-login Checkbox Form
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-indigobrand-600" />
-                Prompt + Manual Edits
-              </span>
-            </div>
+            <ul className="divide-y divide-slate-100 text-sm px-5">
+              {[
+                [CheckCircle2, "text-tealbrand-600", "Confirmed", "Dishes and orders"],
+                [HelpCircle, "text-amberbrand-600", "Ask", "Online or cash payment?"],
+                [AlertTriangle, "text-coralbrand-600", "Missing", "Launch date and menu"],
+              ].map(([Icon, color, label, text], i) => (
+                <li key={label} style={{ animationDelay: `${0.4 + i * 0.35}s` }} className="reveal-row flex items-center gap-3 py-3">
+                  <Icon className={`w-5 h-5 shrink-0 ${color}`} />
+                  <span className="w-24 font-semibold text-navy-900">{label}</span>
+                  <span className="text-slate-600">{text}</span>
+                </li>
+              ))}
+            </ul>
           </div>
+
+          <ol className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-navy-900">
+            {["Paste message", "Ask questions", "Get approval"].map((step, i) => (
+              <li key={step} className="flex items-center gap-2">
+                <span className="grid place-items-center w-6 h-6 rounded-full bg-navy-900 text-white text-xs">{i + 1}</span>
+                {step}
+              </li>
+            ))}
+          </ol>
 
           <p className="text-xs text-slate-500">
             Team <strong className="text-slate-700">Ukdiche Modak</strong> • HackTheFuture Hackathon • Confirm before you build.
